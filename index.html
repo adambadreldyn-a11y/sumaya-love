@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى سمية ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg,#170018,#4b0739,#170018);
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 25px 15px;
+  max-width: 600px;
+  margin: auto;
+}
+
+h1 {
+  color: #ff8ebd;
+  text-shadow: 0 0 15px #ff278b;
+}
+
+.card {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 22px;
+  margin: 20px 0;
+  box-shadow: 0 0 20px #ff268b22;
+}
+
+input {
+  padding: 14px;
+  width: 85%;
+  border: none;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+button {
+  padding: 13px 35px;
+  border: none;
+  border-radius: 30px;
+  background: #ff398e;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff75ae;
+}
+
+#main {
+  display: none;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  direction: rtl;
+}
+
+.time-box {
+  background: linear-gradient(145deg,#641344,#32102f);
+  border: 1px solid #ff76b6;
+  border-radius: 16px;
+  padding: 18px 8px;
+  box-shadow: 0 0 12px #ff398e44;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 30px;
+  color: #ff9bc8;
+  margin-bottom: 8px;
+}
+
+.time-box span {
+  font-size: 14px;
+}
+
+#heart {
+  font-size: 110px;
+  color: #ff3b91;
+  animation: heartbeat 1s infinite;
+  filter: drop-shadow(0 0 20px #ff1685);
+}
+
+#loveText {
+  font-size: 27px;
+  color: #ff9bc8;
+  direction: ltr;
+  font-weight: bold;
+  min-height: 40px;
+}
+
+.hidden {
+  display: none;
+}
+
+.message {
+  font-size: 19px;
+  line-height: 2;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.18); }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="login" class="card">
+    <h1>❤️ أهلاً يا سمية ❤️</h1>
+    <p>فيه حاجة جميلة مستنياكي...</p>
+    <p>اكتبي كلمة السر علشان تدخلي</p>
+
+    <input type="password" id="password"
+    placeholder="كلمة السر">
+
+    <br>
+    <button onclick="checkPassword()">دخول ❤️</button>
+    <p id="error" style="color:#ff9bc8"></p>
+  </div>
+
+  <div id="main">
+
+    <h1>إلى سمية ❤️</h1>
+
+    <div class="card">
+      <div id="heart">♥</div>
+      <div id="loveText"></div>
+    </div>
+
+    <div class="card">
+      <h2>📅 يوم البداية</h2>
+      <div class="time-grid">
+        <div class="time-box">
+          <strong>17</strong>
+          <span>اليوم</span>
+        </div>
+
+        <div class="time-box">
+          <strong>11</strong>
+          <span>الشهر</span>
+        </div>
+
+        <div class="time-box">
+          <strong>2026</strong>
+          <span>السنة</span>
+        </div>
+
+        <div class="time-box">
+          <strong>12:50 AM</strong>
+          <span>ساعة بداية الكلام</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⏳ عداد الوقت من أول كلامنا</h2>
+
+      <div class="time-grid">
+
+        <div class="time-box">
+          <strong id="days">0</strong>
+          <span>يوم ❤️</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="hours">0</strong>
+          <span>ساعة</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="minutes">0</strong>
+          <span>دقيقة</span>
+        </div>
+
+        <div class="time-box">
+          <strong id="seconds">0</strong>
+          <span>ثانية</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💌 رسالة ليكي</h2>
+
+      <p class="message">
+        يمكن الكلام ساعات ميقدرش يوصف اللي جوانا،
+        بس حبيت أعملك حاجة تفضل تفكرك إنك شخص مميز.
+        <br><br>
+        بتمنالك من كل قلبي أشوفك في يوم من الأيام
+        أحسن مهندسة، وتحققي كل أحلامك.
+        <br><br>
+        خليكي دايماً فخورة بنفسك،
+        لأنك تستاهلي كل حاجة حلوة. ❤️
+      </p>
+    </div>
+
+    <h2 style="color:#ff9bc8">
+      Made with love ❤️
+    </h2>
+
+  </div>
+</div>
+
+<script>
+
+function checkPassword() {
+  const pass = document.getElementById("password").value;
+
+  if(pass === "2010812") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("main").style.display = "block";
+
+    createHearts();
+    typeLove();
+    updateCounter();
+
+    setInterval(updateCounter,1000);
+
+  } else {
+    document.getElementById("error").innerText =
+    "كلمة السر مش صحيحة ❤️";
+  }
+}
+
+// كتابة الجملة داخل القلب
+
+function typeLove() {
+  const text = "I love you Sumaya ❤️";
+  let i = 0;
+
+  const typing = setInterval(() => {
+    document.getElementById("loveText").innerHTML += text[i];
+    i++;
+
+    if(i >= text.length) {
+      clearInterval(typing);
+
+      setTimeout(() => {
+        document.getElementById("heart").style.opacity = "0";
+        document.getElementById("loveText").style.opacity = "0";
+      },3000);
+    }
+  },120);
+}
+
+// عداد الوقت
+
+function updateCounter() {
+
+  const start = new Date(2026,10,17,0,50,0);
+  const now = new Date();
+
+  let diff = now - start;
+
+  if(diff < 0) {
+    document.getElementById("days").innerText = "0";
+    document.getElementById("hours").innerText = "0";
+    document.getElementById("minutes").innerText = "0";
+    document.getElementById("seconds").innerText = "0";
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours;
+  document.getElementById("minutes").innerText = minutes;
+  document.getElementById("seconds").innerText = seconds;
+}
+
+// قلوب متحركة
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),7000);
+  },500);
+}
+
+</script>
+
+</body>
+</html>
